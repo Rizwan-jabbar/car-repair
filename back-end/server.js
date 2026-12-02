@@ -12,7 +12,6 @@ dotenv.config({
 app.set('trust proxy', 1)
 
 const PORT = process.env.PORT || 3000
-const API_BASE_PATH = new URL(process.env.BASE_URL || `http://localhost:${PORT}/api`).pathname.replace(/\/$/, '')
 const uploadsPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'uploads')
 
 app.use(express.json())
@@ -21,8 +20,7 @@ app.use('/uploads', express.static(uploadsPath))
 
 
 
-// Auth/user routes (frontend expects /api/auth/* via Vite proxy)
-app.use(`${API_BASE_PATH}/auth`, router)
+app.use('/api/auth', router)
 
 app.get("/", (req, res) => {
   res.status(200).json({

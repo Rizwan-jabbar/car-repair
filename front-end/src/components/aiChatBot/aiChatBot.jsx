@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiMessageCircle, FiSend, FiX } from 'react-icons/fi'
@@ -9,7 +9,6 @@ function AiChatBot () {
     const dispatch = useDispatch()
     const inputRef = useRef(null)
     const [isOpen, setIsOpen] = useState(false)
-    const [isHoveringChat, setIsHoveringChat] = useState(false)
     const [loading, setLoading] = useState(false)
     const [question, setQuestion] = useState('')
     const [messages, setMessages] = useState([
@@ -22,16 +21,7 @@ function AiChatBot () {
 
     const canSend = useMemo(() => !loading && question.trim().length > 0, [loading, question])
 
-    useEffect(() => {
-        document.body.style.overflow = isOpen && isHoveringChat ? 'hidden' : ''
-
-        return () => {
-            document.body.style.overflow = ''
-        }
-    }, [isOpen, isHoveringChat])
-
     const closeChat = () => {
-        setIsHoveringChat(false)
         setIsOpen(false)
     }
 
@@ -86,8 +76,6 @@ function AiChatBot () {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.98 }}
                         transition={{ duration: 0.2, ease: 'easeOut' }}
-                        onMouseEnter={() => setIsHoveringChat(true)}
-                        onMouseLeave={() => setIsHoveringChat(false)}
                     >
                         <div className='flex items-center justify-between bg-red-600 px-4 py-3 text-white'>
                             <div>
@@ -160,7 +148,7 @@ function AiChatBot () {
                     type='button'
                     onClick={() => setIsOpen(true)}
                     aria-label='Open AI chat'
-                    className='fixed bottom-20 right-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg ring-1 ring-white/45 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-red-600 hover:to-red-800 hover:shadow-2xl sm:right-5'
+                    className='fixed bottom-20 right-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg ring-1 ring-white/45 transition-colors duration-200 ease-out hover:from-red-600 hover:to-red-800 hover:shadow-2xl sm:right-5'
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.96 }}
                 >
