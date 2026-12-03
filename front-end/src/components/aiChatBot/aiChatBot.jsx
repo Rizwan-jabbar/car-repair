@@ -5,6 +5,72 @@ import { FiMessageCircle, FiSend, FiX } from 'react-icons/fi'
 
 import { askAi } from '../../rtk/thunks/aiThunk/aiThunk'
 
+const renderInlineMarkdown = (text) => text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={index} className='font-bold text-slate-900'>{part.slice(2, -2)}</strong>
+    }
+
+    return part
+})
+
+function FormattedAnswer ({ text }) {
+    const lines = String(text)
+        .replace(/\r\n?/g, '\n')
+        .replace(/[ \t]+(?=\d+\.\s+)/g, '\n')
+        .split('\n')
+    const blocks = []
+    let listType = null
+    let listItems = []
+
+    const flushList = () => {
+        if (!listItems.length) return
+
+        const List = listType === 'numbered' ? 'ol' : 'ul'
+        blocks.push(
+            <List
+                key={`list-${blocks.length}`}
+                className={`${listType === 'numbered' ? 'list-decimal' : 'list-disc'} space-y-1.5 pl-5 marker:text-red-500`}
+            >
+                {listItems.map((item, index) => (
+                    <li key={index} className='pl-1'>
+                        {renderInlineMarkdown(item)}
+                    </li>
+                ))}
+            </List>,
+        )
+        listItems = []
+        listType = null
+    }
+
+    lines.forEach((line) => {
+        const numberedItem = line.match(/^\s*\d+\.\s+(.+)$/)
+        const bulletItem = line.match(/^\s*[-*]\s+(.+)$/)
+        const nextListType = numberedItem ? 'numbered' : bulletItem ? 'bullet' : null
+
+        if (nextListType) {
+            if (listType && listType !== nextListType) flushList()
+            listType = nextListType
+            listItems.push(numberedItem ? numberedItem[1] : bulletItem[1])
+            return
+        }
+
+        flushList()
+        const content = line.replace(/^#{1,3}\s+/, '').trim()
+        if (!content) return
+
+        const isHeading = /^#{1,3}\s+/.test(line) || /^\*\*.+\*\*$/.test(content)
+        blocks.push(
+            <p key={`paragraph-${blocks.length}`} className={isHeading ? 'font-bold text-slate-900' : ''}>
+                {renderInlineMarkdown(content)}
+            </p>,
+        )
+    })
+
+    flushList()
+
+    return <div className='space-y-2 break-words'>{blocks}</div>
+}
+
 function AiChatBot () {
     const dispatch = useDispatch()
     const inputRef = useRef(null)
@@ -51,13 +117,13 @@ function AiChatBot () {
                     text: response?.answer || 'Mujhe is waqt koi jawab nahi mila. Dobara try karain.',
                 },
             ])
-        } catch (error) {
+        } catch {
             setMessages((prev) => [
                 ...prev,
                 {
                     id: `${Date.now()}-error`,
                     sender: 'bot',
-                    text: (typeof error === 'string' ? error : error?.error) || 'AI response nahi aa saka. Please thori dair baad try karain.',
+                    text: 'Maazrat, AI service se rabta nahi ho saka. Thori dair baad dobara koshish karein.',
                 },
             ])
         } finally {
@@ -98,15 +164,17 @@ function AiChatBot () {
                                     key={message.id}
                                     className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                                 >
-                                    <p
+                                    <div
                                         className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-6 ${
                                             message.sender === 'user'
-                                                ? 'rounded-br-sm bg-red-600 text-white'
-                                                : 'rounded-bl-sm border border-gray-200 bg-white text-gray-700'
+                                                ? 'rounded-br-md bg-red-600 px-4 py-3 text-white shadow-sm'
+                                                : 'rounded-bl-md border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm'
                                         }`}
                                     >
-                                        {message.text}
-                                    </p>
+                                        {message.sender === 'user'
+                                            ? message.text
+                                            : <FormattedAnswer text={message.text} />}
+                                    </div>
                                 </div>
                             ))}
 

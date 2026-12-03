@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
     FiChevronDown,
@@ -40,6 +41,10 @@ const getGroupFromPath = (path) => {
 function SideBar () {
     const [isMobileOpen, setIsMobileOpen] = useState(false)
     const { pathname } = useLocation()
+    const bookings = useSelector((state) => state.booking?.booking?.bookings)
+    const pendingBookingsCount = Array.isArray(bookings)
+        ? bookings.filter((booking) => String(booking?.status || 'Pending').toLowerCase() === 'pending').length
+        : 0
     const [openGroup, setOpenGroup] = useState(getGroupFromPath(pathname))
 
     useEffect(() => {
@@ -215,7 +220,15 @@ function SideBar () {
                                                             <>
                                                                 <span className={`h-2.5 w-2.5 rounded-full ${isActive ? 'bg-red-600' : 'bg-slate-300'}`} />
                                                                 <ItemIcon className={`h-5 w-5 rounded-lg p-1 ${isActive ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-500'}`} />
-                                                                {item.label}
+                                                                <span className='flex-1'>{item.label}</span>
+                                                                {item.to === '/admin/bookings/view' && pendingBookingsCount > 0 && (
+                                                                    <span
+                                                                        className='inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-2 py-1 text-xs font-extrabold leading-none text-amber-800 ring-1 ring-inset ring-amber-300'
+                                                                        aria-label={`${pendingBookingsCount} pending bookings`}
+                                                                    >
+                                                                        {pendingBookingsCount}
+                                                                    </span>
+                                                                )}
                                                             </>
                                                         )}
                                                     </NavLink>

@@ -48,7 +48,7 @@ const  updateFaq = async (req , res) => {
         const updatedFaq = await Faq.findByIdAndUpdate(
             faqId,
             { question: question.trim(), answer: answer.trim(), category: category.trim() },
-            { new: true }
+            { returnDocument: 'after' }
         );
         return res.status(200).json({ message: 'FAQ updated successfully', faq: updatedFaq });
     } catch (error) {

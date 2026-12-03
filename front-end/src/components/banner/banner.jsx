@@ -174,6 +174,15 @@ function Banner () {
                     <span className='flex items-center gap-3'><FiTool className='h-7 w-7 text-red-500' /><span><b className='block text-xl'>1000+</b><small className='text-[10px] text-white/65'>Happy Customers</small></span></span><span className='h-8 w-px bg-white/20' /><span className='flex items-center gap-3'><FiTool className='h-7 w-7 text-red-500' /><span><b className='block text-xl'>5000+</b><small className='text-[10px] text-white/65'>Repairs Completed</small></span></span><span className='h-8 w-px bg-white/20' /><span className='flex items-center gap-3'><FiShield className='h-7 w-7 text-red-500' /><span><b className='block text-xl'>100%</b><small className='text-[10px] text-white/65'>Genuine Parts</small></span></span><span className='h-8 w-px bg-white/20' /><span className='flex items-center gap-3'><FiClock className='h-7 w-7 text-red-500' /><span><b className='block text-xl'>24/7</b><small className='text-[10px] text-white/65'>Roadside Support</small></span></span><span className='text-sm font-bold'>Quality Service. Every Time.</span>
                 </div>
             </motion.div>
+
+            <aside
+                aria-label='Developer credit'
+                className='fixed right-3 top-20 z-40 rounded-lg border border-white/25 bg-black/70 px-3 py-2 text-right text-white shadow-lg backdrop-blur-md sm:right-5 sm:px-4'
+            >
+                <p className='text-[10px] font-medium text-white/75 sm:text-xs'>Developed by</p>
+                <p className='text-xs font-bold sm:text-sm'>Rizwan Jabbar</p>
+                <p className='text-[10px] text-white/75 sm:text-xs'>Roll No. 220516</p>
+            </aside>
         </section>
     )
 }

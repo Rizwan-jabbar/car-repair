@@ -3,16 +3,16 @@ import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 
 import { FiEye, FiEyeOff, FiLock, FiMail, FiPhone, FiUser, FiZap, FiShield, FiHeadphones, FiArrowRight } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { registerUser } from '../../rtk/thunks/userThunk/userThunk'
 import { getMediaUrl } from '../../rtk/utils/apiUrl'
 import logo from '../../pictures/mainLogo.png'
 
 function Register() {
     const dispatch = useDispatch()
+    const navigate = useNavigate()
     const { loading, error } = useSelector((state) => state.user)
     const [showPassword, setShowPassword] = useState(false)
-    const [submitted, setSubmitted] = useState(false)
     const [form, setForm] = useState({ name: '', email: '', contact: '', password: '', confirm: '', consent: true })
     const registrationBackground = getMediaUrl('/uploads/registraion-picture.png')
 
@@ -30,7 +30,7 @@ function Register() {
             registerUser(userData),
         )
             .unwrap()
-            .then(() => setSubmitted(true))
+            .then(() => navigate('/login', { replace: true, state: { registered: true } }))
     }
 
     return (
@@ -61,8 +61,7 @@ function Register() {
                             <div className='flex items-center gap-4'><span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600'><FiUser className='h-7 w-7' /></span><div><p className='text-2xl font-extrabold text-[#102957]'>Create Account</p><p className='mt-1 text-sm text-[#6d86a0]'>Join us for better car care.</p></div></div>
                         </div>
 
-                        {!submitted ? (
-                            <form onSubmit={onSubmit} className='register-form space-y-4 px-6 py-6 sm:px-8 sm:py-7'>
+                        <form onSubmit={onSubmit} className='register-form space-y-4 px-6 py-6 sm:px-8 sm:py-7'>
                                 <label className='block'>
                                     <span className='flex items-center gap-2 text-sm font-semibold text-gray-900'>
                                         <FiUser className='h-4 w-4 text-gray-500' aria-hidden='true' />
@@ -174,30 +173,7 @@ function Register() {
                                         Login
                                     </Link>
                                 </p>
-                            </form>
-                        ) : (
-                            <div className='px-6 py-6 sm:px-8 sm:py-8'>
-                                <div className='rounded-2xl border border-emerald-200 bg-emerald-50 p-6'>
-                                    <p className='text-sm font-extrabold text-emerald-900'>Account created (demo)</p>
-                                    <p className='mt-1 text-sm leading-6 text-emerald-900/80'>
-                                        UI preview complete — connect your backend to finish registration.
-                                    </p>
-                                </div>
-
-                                <div className='mt-5 grid gap-3 sm:grid-cols-2'>
-                                    <Link to='/login' className='cr-btn-primary'>
-                                        Go to login
-                                    </Link>
-                                    <button
-                                        type='button'
-                                        onClick={() => setSubmitted(false)}
-                                        className='cr-btn-outline'
-                                    >
-                                        Back
-                                    </button>
-                                </div>
-                            </div>
-                        )}
+                        </form>
                     </div>
                 </div>
             </div>

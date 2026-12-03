@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Counter from '../counterModel/counterModel.js';
+import { nextBookingReferenceSequence } from './bookingReference.js'
 
 
 const bookingSchema = new mongoose.Schema({
@@ -36,12 +36,8 @@ const bookingSchema = new mongoose.Schema({
 bookingSchema.pre('save', async function () {
     if (this.referenceNumber) return;
     const year = new Date().getFullYear();
-    const counter = await Counter.findOneAndUpdate(
-        { name: 'bookingReference' },
-        { $inc: { sequence: 1 } },
-        { new: true, upsert: true }
-    );
-    this.referenceNumber = `CR-${year}-${String(counter.sequence).padStart(4, '0')}`;
+    const sequence = await nextBookingReferenceSequence()
+    this.referenceNumber = `CR-${year}-${String(sequence).padStart(4, '0')}`;
 });
 
 const Booking = mongoose.model('Booking', bookingSchema);

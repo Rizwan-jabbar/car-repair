@@ -1,9 +1,18 @@
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import SideBar from "./sideBar";
 import { Outlet } from "react-router-dom";
 import AdminHeader from "./adminHeader/adminHeader";
+import { getAllBookings } from "../rtk/thunks/bookingThunk/bookingThunk";
 
 
 function AdminLayout(){
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getAllBookings());
+    }, [dispatch]);
+
     return (
         <section className='min-h-screen bg-gradient-to-b from-white via-white to-gray-50 text-gray-900 lg:h-[100dvh] lg:overflow-hidden'>
             <div className='mx-auto max-w-7xl px-3 py-3 sm:px-5 lg:h-full lg:px-7'>

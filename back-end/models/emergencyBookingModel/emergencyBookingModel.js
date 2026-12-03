@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import Counter from '../counterModel/counterModel.js'
+import { nextBookingReferenceSequence } from '../bookingModel/bookingReference.js'
 
 const emergencyBookingSchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
@@ -25,12 +25,8 @@ const emergencyBookingSchema = new mongoose.Schema({
 emergencyBookingSchema.pre('save', async function () {
     if (this.referenceNumber) return
     const year = new Date().getFullYear()
-    const counter = await Counter.findOneAndUpdate(
-        { name: 'bookingReference' },
-        { $inc: { sequence: 1 } },
-        { new: true, upsert: true },
-    )
-    this.referenceNumber = `CR-${year}-${String(counter.sequence).padStart(4, '0')}`
+    const sequence = await nextBookingReferenceSequence()
+    this.referenceNumber = `CR-${year}-${String(sequence).padStart(4, '0')}`
 })
 
 const EmergencyBooking = mongoose.model('EmergencyBooking', emergencyBookingSchema)

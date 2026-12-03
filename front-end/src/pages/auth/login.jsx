@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { FiEye, FiEyeOff, FiLock, FiMail, FiUser, FiZap, FiHeadphones, FiArrowRight, FiShield } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { loginUser } from '../../rtk/thunks/userThunk/userThunk'
 import logo from '../../pictures/mainLogo.png'
 import { getMediaUrl } from '../../rtk/utils/apiUrl'
 
 function Login () {
     const dispatch = useDispatch()
+    const location = useLocation()
     const { loading, error } = useSelector((state) => state.user)
     const [showPassword, setShowPassword] = useState(false)
     const [submitted, setSubmitted] = useState(false)
@@ -73,6 +74,12 @@ function Login () {
                             <div className='border-b border-[#edf1f5] px-6 py-6 sm:px-8'>
                                 <div className='flex items-center gap-4'><span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600'><FiUser className='h-7 w-7' /></span><div><p className='text-2xl font-extrabold text-[#102957]'>Login</p><p className='mt-1 text-sm text-[#6d86a0]'>Use your email and password.</p></div></div>
                             </div>
+
+                            {location.state?.registered && (
+                                <div className='mx-6 mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 sm:mx-8'>
+                                    Account created successfully. Please log in to continue.
+                                </div>
+                            )}
 
                             {!submitted ? (
                                 <form onSubmit={onSubmit} className='space-y-4 px-6 py-6 sm:px-8 sm:py-7'>

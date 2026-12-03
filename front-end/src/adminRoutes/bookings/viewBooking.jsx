@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FiCalendar, FiClock, FiFilter, FiMail, FiMapPin, FiPhone, FiUser, FiX } from 'react-icons/fi'
 
-import { getAllBookings, updateBookingArrival, updateBookingStatus } from '../../rtk/thunks/bookingThunk/bookingThunk'
+import { updateBookingArrival, updateBookingStatus } from '../../rtk/thunks/bookingThunk/bookingThunk'
 
 const progressSteps = ['Pending', 'Confirmed', 'Mechanic Assigned', 'In Progress', 'Completed']
 const progressLabels = {
@@ -51,10 +51,6 @@ function ViewBookings () {
     const [statusFilter, setStatusFilter] = useState('All')
     const [serviceFilter, setServiceFilter] = useState('All')
     const [dateFilter, setDateFilter] = useState('')
-
-    useEffect(() => {
-        dispatch(getAllBookings())
-    }, [dispatch])
 
     const bookings = useMemo(() => {
         if (Array.isArray(booking?.bookings)) return booking.bookings

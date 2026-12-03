@@ -81,7 +81,10 @@ const requestAiWithRetry = async (prompt, model, apiKey, attempts = 2) => {
                     body: JSON.stringify({
                         model: cleanModel,
                         messages: [
-                            { role: 'system', content: 'You are a helpful assistant for a car repair service. Keep answers concise and practical.' },
+                            {
+                                role: 'system',
+                                content: 'You are a helpful assistant for a car repair service. Always reply in Roman Urdu using Latin letters, never Urdu/Arabic script. Keep answers concise, practical, and easy to understand. If the user explicitly asks for another language, use that language.',
+                            },
                             { role: 'user', content: prompt },
                         ],
                         max_tokens: 220,

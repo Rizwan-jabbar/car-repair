@@ -15,7 +15,6 @@ import {
     FiArrowRight,
 } from 'react-icons/fi'
 
-import { getAllBookings } from '../../rtk/thunks/bookingThunk/bookingThunk'
 import { fetchServices } from '../../rtk/thunks/serviceThunk/serviceThunk'
 import { fetchReviews } from '../../rtk/thunks/reviewThunk/reviewThunk'
 import { fetchFaqs } from '../../rtk/thunks/faqThunk/faqThunk'
@@ -35,7 +34,6 @@ function AdminDashboard () {
     const bannerState = useSelector((state) => state.banner)
 
     useEffect(() => {
-        dispatch(getAllBookings())
         dispatch(fetchServices())
         dispatch(fetchReviews())
         dispatch(fetchFaqs())
